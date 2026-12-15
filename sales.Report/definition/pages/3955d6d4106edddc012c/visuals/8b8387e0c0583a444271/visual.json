@@ -4,10 +4,10 @@
   "position": {
     "x": 907.63636363636363,
     "y": 0,
-    "z": 1,
+    "z": 1000,
     "height": 148.36363636363637,
     "width": 372.36363636363637,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "slicer",
@@ -41,7 +41,7 @@
             "numericStart": {
               "expr": {
                 "Literal": {
-                  "Value": "2020D"
+                  "Value": "2021D"
                 }
               }
             },
@@ -105,7 +105,7 @@
                         },
                         "Right": {
                           "Literal": {
-                            "Value": "2020D"
+                            "Value": "2021D"
                           }
                         }
                       }
@@ -119,23 +119,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "8ac820e1169b2aca9478",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "calendar"
-              }
-            },
-            "Property": "year"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

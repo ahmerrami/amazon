@@ -41,6 +41,46 @@ table calendar
 
 		annotation SummarizationSetBy = Automatic
 
+	column month_name
+		dataType: string
+		lineageTag: 4985380a-d443-4150-bc65-2b380ac71f85
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Quarter = 'calendar'[year] & "-Q" & 'calendar'[quarter]
+		lineageTag: b0670d9d-d11f-4fe5-8e3a-a85d171b4c17
+		summarizeBy: none
+		sortByColumn: 'Year-Quarter Num'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year-Quarter Num' = 'calendar'[year] * 10 + 'calendar'[quarter]
+		formatString: 0
+		lineageTag: 609be318-6dc8-4539-872c-59b0dae2dfb9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = FORMAT ( 'calendar'[date], "yyyy-mm" )
+		lineageTag: 937e9843-f02b-46fd-a4a7-93d4e8a32291
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start' = EOMONTH ( 'calendar'[date], -1 ) + 1
+		formatString: General Date
+		lineageTag: 7f620394-5041-4555-b58a-df3f000a9a79
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition calendar = m
 		mode: import
 		source =
@@ -54,9 +94,11 @@ table calendar
 				    #"Mois inséré" = Table.AddColumn(#"Colonnes renommées", "Mois", each Date.Month([date]), Int64.Type),
 				    #"Colonnes renommées1" = Table.RenameColumns(#"Mois inséré",{{"Mois", "month"}}),
 				    #"Trimestre inséré" = Table.AddColumn(#"Colonnes renommées1", "Trimestre", each Date.QuarterOfYear([date]), Int64.Type),
-				    #"Colonnes renommées2" = Table.RenameColumns(#"Trimestre inséré",{{"Trimestre", "quarter"}})
+				    #"Colonnes renommées2" = Table.RenameColumns(#"Trimestre inséré",{{"Trimestre", "quarter"}}),
+				    #"Nom du mois inséré" = Table.AddColumn(#"Colonnes renommées2", "Nom du mois", each Date.MonthName([date]), type text),
+				    #"Colonnes renommées3" = Table.RenameColumns(#"Nom du mois inséré",{{"Nom du mois", "month_name"}})
 				in
-				    #"Colonnes renommées2"
+				    #"Colonnes renommées3"
 
 	annotation PBI_NavigationStepName = Navigation
 

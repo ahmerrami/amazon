@@ -12,9 +12,8 @@ table mesures
 			    [Gross Revenue],
 			    sales[OrderStatus] IN { "Delivered", "Shipped" }
 			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 849466c0-d830-40ce-a0bd-bd0c18852880
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Lost Revenue' =
 			
@@ -27,9 +26,8 @@ table mesures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Loss Rate %' = DIVIDE ( [Lost Revenue], [Gross Revenue] )
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: c2aedebd-6419-40d1-a9cd-39a5c43982ef
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Order Count' = COUNTROWS ( sales )
 		formatString: 0
@@ -43,9 +41,8 @@ table mesures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'YoY Growth %' = DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 6c1ed287-d533-4005-b593-1a522c39733e
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure Target = [Net Revenue PY] * 1.08
 		lineageTag: 10978911-ad75-4033-870e-77c3f5cd93c1
@@ -53,14 +50,12 @@ table mesures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Variance vs Target' = [Net Revenue] - [Target]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 84ca5e61-e27d-49cc-b076-0ef68bcfc047
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Variance vs Target %' = DIVIDE ( [Variance vs Target], [Target] )
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 3cc66fb5-a760-4a32-a549-e5768b8b6995
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Net Revenue YTD' = TOTALYTD ( [Net Revenue], 'calendar'[date] )
 		lineageTag: ef0f8642-07be-42c4-879e-84e8bc071340
@@ -68,6 +63,7 @@ table mesures
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Value
+		isHidden
 		lineageTag: 84e6598c-22ef-4d89-8462-2fa474f19a07
 		summarizeBy: none
 		isNameInferred
