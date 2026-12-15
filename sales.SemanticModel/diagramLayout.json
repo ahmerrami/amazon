@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 655.99999999999966,
+            "y": 358
+          },
+          "nodeIndex": "calendar",
+          "nodeLineageTag": "e5e16383-8a03-433c-86a4-11732da193f1",
+          "size": {
+            "height": 181.14285714285717,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "clients",
+          "nodeLineageTag": "e08dbe99-fadc-4573-a613-1efb2bb2e2a6",
+          "size": {
+            "height": 208.57142857142856,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 666.85714285714289,
+            "y": 0
+          },
+          "nodeIndex": "products",
+          "nodeLineageTag": "70e90498-1988-4d85-8c77-6644ced938bb",
+          "size": {
+            "height": 180.28571428571428,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 337.99999999999994,
+            "y": 97.142857142857167
+          },
+          "nodeIndex": "sales",
+          "nodeLineageTag": "a765932b-f5e2-476f-8462-ca465b634e7f",
+          "size": {
+            "height": 444.28571428571428,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 389.42857142857144
+          },
+          "nodeIndex": "sellers",
+          "nodeLineageTag": "d64bacd6-a8b9-4e1e-aff6-b847d4bac300",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 950.85714285714289,
+            "y": 170.71428571428572
+          },
+          "nodeIndex": "mesures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

@@ -1,0 +1,16 @@
+relationship 9a511fc0-cbbd-075e-162d-f218ffebe9af
+	fromColumn: sales.OrderDate
+	toColumn: calendar.date
+
+relationship 68f329cb-8362-6003-68a5-f8773ae2a58d
+	fromColumn: sales.CustomerID
+	toColumn: clients.CustomerID
+
+relationship 0cf8c341-322e-f155-f568-ab841a3fe2e9
+	fromColumn: sales.SellerID
+	toColumn: sellers.SellerID
+
+relationship 5cd56955-a0bf-89f4-a67e-a055b02dc708
+	fromColumn: sales.ProductID
+	toColumn: products.ProductID
+

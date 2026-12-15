@@ -1,0 +1,137 @@
+table sales
+	lineageTag: a765932b-f5e2-476f-8462-ca465b634e7f
+
+	column OrderID
+		dataType: string
+		lineageTag: e895c1c2-4ed9-4b13-81fe-dca0dbd08443
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cdbf9077-2bf9-49a9-b88a-108a31a57e37
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerID
+		dataType: string
+		lineageTag: 040df2bd-0f6d-4baa-a83d-d50401533da2
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		lineageTag: 3cf67c0e-ead7-488e-9516-ca0629ac0b62
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 05697048-56a7-444f-87ee-cb4113acbc8f
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount
+		dataType: double
+		lineageTag: 91fb9982-ea3c-4f1b-aee9-a13b1f4aee11
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tax
+		dataType: double
+		lineageTag: f331e859-f385-4799-aedd-34ad9a344d9c
+		summarizeBy: sum
+		sourceColumn: Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShippingCost
+		dataType: double
+		lineageTag: f8a50e74-0e37-4848-9e25-a7702d22da26
+		summarizeBy: sum
+		sourceColumn: ShippingCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalAmount
+		dataType: double
+		lineageTag: 96a153ac-6c57-410e-a09d-3cd494bc605d
+		summarizeBy: sum
+		sourceColumn: TotalAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: ccd10b61-1613-4163-82b7-41fca6481cd5
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderStatus
+		dataType: string
+		lineageTag: cc69e81c-f163-427e-a9be-ac25c614c2f9
+		summarizeBy: none
+		sourceColumn: OrderStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellerID
+		dataType: string
+		lineageTag: c1ad2098-6bc6-4bde-bebc-a0360ced2e67
+		summarizeBy: none
+		sourceColumn: SellerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b0e5089-9164-450e-aa1b-dbcc2b0c4c59
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\amazone\Amazon Sales Data Set.xlsx"), null, true),
+				    Amazon_Sheet = Source{[Item="Amazon",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Amazon_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"OrderID", type text}, {"OrderDate", type date}, {"CustomerID", type text}, {"CustomerName", type text}, {"ProductID", type text}, {"ProductName", type text}, {"Category", type text}, {"Brand", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"Discount", type number}, {"Tax", type number}, {"ShippingCost", type number}, {"TotalAmount", type number}, {"PaymentMethod", type text}, {"OrderStatus", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"SellerID", type text}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"CustomerName", "ProductName", "Category", "Brand", "City", "State", "Country"})
+				in
+				    #"Colonnes supprimées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

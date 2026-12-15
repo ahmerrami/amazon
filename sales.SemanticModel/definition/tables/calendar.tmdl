@@ -1,0 +1,64 @@
+table calendar
+	lineageTag: e5e16383-8a03-433c-86a4-11732da193f1
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: d7893d44-6364-4ade-bf4f-8d292fb5eccf
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 42db2e7b-793f-493c-b47c-2399911ce42d
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e5069d8-7c61-4025-bf97-9ad55bef236c
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: e816b42c-f524-407c-8bc6-048c71972c99
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendar = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\amazone\dates.xlsx"), null, true),
+				    #"Feuille 1_Sheet" = Source{[Item="Feuille 1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(#"Feuille 1_Sheet", [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"date", type date}}),
+				    #"Année insérée" = Table.AddColumn(#"Type modifié", "Année", each Date.Year([date]), Int64.Type),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Année insérée",{{"Année", "year"}}),
+				    #"Mois inséré" = Table.AddColumn(#"Colonnes renommées", "Mois", each Date.Month([date]), Int64.Type),
+				    #"Colonnes renommées1" = Table.RenameColumns(#"Mois inséré",{{"Mois", "month"}}),
+				    #"Trimestre inséré" = Table.AddColumn(#"Colonnes renommées1", "Trimestre", each Date.QuarterOfYear([date]), Int64.Type),
+				    #"Colonnes renommées2" = Table.RenameColumns(#"Trimestre inséré",{{"Trimestre", "quarter"}})
+				in
+				    #"Colonnes renommées2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

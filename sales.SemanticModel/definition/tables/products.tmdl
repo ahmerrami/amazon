@@ -1,0 +1,53 @@
+table products
+	lineageTag: 70e90498-1988-4d85-8c77-6644ced938bb
+
+	column ProductID
+		dataType: string
+		lineageTag: 5367119a-09db-460a-bda7-98fd1735a9f4
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 84120645-cb41-4517-9a35-79c4aadea767
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 9d1a6d79-6371-4adf-a1b4-935298353d64
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 210b457c-3910-4bde-823f-8d8cd9994c0d
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\amazone\Amazon Sales Data Set.xlsx"), null, true),
+				    Amazon_Sheet = Source{[Item="Amazon",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Amazon_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"OrderID", type text}, {"OrderDate", type date}, {"CustomerID", type text}, {"CustomerName", type text}, {"ProductID", type text}, {"ProductName", type text}, {"Category", type text}, {"Brand", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"Discount", type number}, {"Tax", type number}, {"ShippingCost", type number}, {"TotalAmount", type number}, {"PaymentMethod", type text}, {"OrderStatus", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"SellerID", type text}}),
+				    #"Autres colonnes supprimées" = Table.SelectColumns(#"Type modifié",{"ProductID", "ProductName", "Category", "Brand"}),
+				    #"Doublons supprimés" = Table.Distinct(#"Autres colonnes supprimées", {"ProductID"}),
+				    #"Lignes triées" = Table.Sort(#"Doublons supprimés",{{"ProductID", Order.Ascending}})
+				in
+				    #"Lignes triées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,61 @@
+table clients
+	lineageTag: e08dbe99-fadc-4573-a613-1efb2bb2e2a6
+
+	column CustomerID
+		dataType: string
+		lineageTag: 04af58da-eecd-4dfc-8b54-624ad0263ae1
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 63ada797-ae73-44e3-b2a3-2807126e76f4
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e2c30640-51fb-4c1b-9e9e-ddc630380a87
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: c61438b5-ca4e-400d-ab07-3afd819f07b1
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: ed23593e-614b-45a8-95b0-5717d84817ea
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition clients = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\amazone\Amazon Sales Data Set.xlsx"), null, true),
+				    Amazon_Sheet = Source{[Item="Amazon",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Amazon_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"OrderID", type text}, {"OrderDate", type date}, {"CustomerID", type text}, {"CustomerName", type text}, {"ProductID", type text}, {"ProductName", type text}, {"Category", type text}, {"Brand", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"Discount", type number}, {"Tax", type number}, {"ShippingCost", type number}, {"TotalAmount", type number}, {"PaymentMethod", type text}, {"OrderStatus", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"SellerID", type text}}),
+				    #"Autres colonnes supprimées" = Table.SelectColumns(#"Type modifié",{"CustomerID", "CustomerName", "City", "State", "Country"}),
+				    #"Doublons supprimés" = Table.Distinct(#"Autres colonnes supprimées", {"CustomerID"}),
+				    #"Lignes triées" = Table.Sort(#"Doublons supprimés",{{"CustomerID", Order.Ascending}})
+				in
+				    #"Lignes triées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

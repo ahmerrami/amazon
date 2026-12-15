@@ -1,0 +1,24 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["calendar","data","sales","products","clients","sellers"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table calendar
+ref table sales
+ref table products
+ref table clients
+ref table sellers
+ref table mesures
+
+ref cultureInfo fr-FR
+
