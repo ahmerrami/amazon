@@ -45,7 +45,7 @@ table calendar
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\amazone\dates.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Documents\projets\amazone\data\dates.xlsx"), null, true),
 				    #"Feuille 1_Sheet" = Source{[Item="Feuille 1",Kind="Sheet"]}[Data],
 				    #"En-têtes promus" = Table.PromoteHeaders(#"Feuille 1_Sheet", [PromoteAllScalars=true]),
 				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"date", type date}}),
