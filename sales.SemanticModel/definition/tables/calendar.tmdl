@@ -75,11 +75,13 @@ table calendar
 		annotation SummarizationSetBy = Automatic
 
 	column 'Month Start' = EOMONTH ( 'calendar'[date], -1 ) + 1
-		formatString: General Date
+		formatString: yyyy-mm
 		lineageTag: 7f620394-5041-4555-b58a-df3f000a9a79
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	partition calendar = m
 		mode: import

@@ -19,6 +19,7 @@ ref table products
 ref table clients
 ref table sellers
 ref table mesures
+ref table 'Target Growth'
 
 ref cultureInfo fr-FR
 

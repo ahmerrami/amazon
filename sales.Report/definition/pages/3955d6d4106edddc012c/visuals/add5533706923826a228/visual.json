@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "add5533706923826a228",
   "position": {
-    "x": 17.684210526315791,
-    "y": 467.36842105263162,
-    "z": 8000,
-    "height": 583.578947368421,
-    "width": 1076.2105263157896,
-    "tabOrder": 8000
+    "x": 16.8,
+    "y": 468,
+    "z": 7000,
+    "height": 532.8,
+    "width": 1077.6,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
@@ -158,6 +158,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'linear'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "1200000D"
+                }
+              }
+            },
+            "logAxisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "switchAxisPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

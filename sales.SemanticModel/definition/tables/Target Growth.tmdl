@@ -1,0 +1,26 @@
+table 'Target Growth'
+	lineageTag: e359976a-2bac-4c97-9300-ba04bba9515a
+
+	measure 'Target Growth value' = SELECTEDVALUE('Target Growth'[Target Growth], 0)
+		formatString: 0
+		lineageTag: af742e88-30c3-4086-b330-32a94229935a
+
+	column 'Target Growth'
+		formatString: 0
+		lineageTag: 54405d61-eaa2-4d52-a382-677f1509c048
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Target Growth' = calculated
+		mode: import
+		source = GENERATESERIES(-10, 15, 1)
+
+	annotation PBI_Id = d2a9070162b44d69b74fb7346836952f
+

@@ -44,10 +44,8 @@ table mesures
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 6c1ed287-d533-4005-b593-1a522c39733e
 
-	measure Target = [Net Revenue PY] * 1.08
+	measure Target = [Net Revenue PY] * ( 1 + [Target Growth Value] / 100 )
 		lineageTag: 10978911-ad75-4033-870e-77c3f5cd93c1
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Variance vs Target' = [Net Revenue] - [Target]
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
