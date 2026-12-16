@@ -1,6 +1,6 @@
 # Amazon Sales Performance Dashboard (Power BI)
 
-A Power BI project analysing 100,000 e-commerce orders (2020–2024): net revenue, lost revenue from cancellations and returns, year-over-year growth, and performance against a simulated target.
+A Power BI project analysing 100,000 e-commerce orders (2021–2024): net revenue, lost revenue from cancellations and returns, year-over-year growth, and performance against a simulated target.
 
 ![Dashboard preview](docs/dashboard.png)
 
@@ -9,7 +9,7 @@ A Power BI project analysing 100,000 e-commerce orders (2020–2024): net revenu
 
 - **Source:** [Amazon Sales Data Set on Kaggle](https://www.kaggle.com/datasets/naveedhabqook/amazon-sales-data-set)
 - **License:** [CC0: Public Domain](https://creativecommons.org/publicdomain/zero/1.0/)
-- **Size:** 100,000 orders, 20 columns, from 2020-01-01 to 2024-12-29
+- **Size:** 100,000 orders, 20 columns, from 2021-01-01 to 2024-12-29
 - **Note:** the data is synthetic. Products are linked to every category and states to several countries, so category and geography insights are illustrative only.
 
 The raw file is **not included** in this repository. Download it from the Kaggle link above and place it in the `data/` folder (see [How to open](#how-to-open-the-project)).
