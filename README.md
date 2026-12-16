@@ -49,7 +49,7 @@ The target is **simulated** (previous year + 8%) because the dataset contains no
 1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/).
 2. Clone this repository:
    ```
-   git clone https://github.com/ahmerrami/amazone.git
+   git clone https://github.com/ahmerrami/amazon.git
    ```
 3. Download the dataset from Kaggle and save it as `data/Amazon Sales Data Set.xlsx`.
 4. Open `sales.pbip` in Power BI Desktop.
