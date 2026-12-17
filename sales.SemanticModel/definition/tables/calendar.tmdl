@@ -75,11 +75,15 @@ table calendar
 		annotation SummarizationSetBy = Automatic
 
 	column 'Month Start' = EOMONTH ( 'calendar'[date], -1 ) + 1
-		formatString: yyyy-mm
+		formatString: mmmm yyyy
 		lineageTag: 7f620394-5041-4555-b58a-df3f000a9a79
 		summarizeBy: none
 
+		changedProperty = DataType
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 

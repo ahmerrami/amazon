@@ -23,11 +23,11 @@
                       "Entity": "calendar"
                     }
                   },
-                  "Property": "Year-Month"
+                  "Property": "Month Start"
                 }
               },
-              "queryRef": "calendar.Year-Month",
-              "nativeQueryRef": "Year-Month",
+              "queryRef": "calendar.Month Start",
+              "nativeQueryRef": "Month Start",
               "active": true
             }
           ]
@@ -75,12 +75,13 @@
                     "Entity": "calendar"
                   }
                 },
-                "Property": "Year-Month"
+                "Property": "Month Start"
               }
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -191,7 +192,7 @@
             "switchAxisPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

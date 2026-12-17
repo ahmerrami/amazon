@@ -60,6 +60,9 @@ table mesures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Sub Loss' = "of gross revenue"
+		lineageTag: d32ec580-4659-408f-b1ab-ed3b764aa572
+
 	column Value
 		isHidden
 		lineageTag: 84e6598c-22ef-4d89-8462-2fa474f19a07
